@@ -1,205 +1,178 @@
-import { useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
 import { NUMERA_EASE } from './constants/motion'
-import { NumeraMark } from './components/BrandMarks'
 import NumeraHeader from './components/NumeraHeader'
-import CalculatorForm from './components/CalculatorForm'
-import ResultsDashboard from './components/ResultsDashboard'
-import EvolutionTable from './components/EvolutionTable'
+import Welcome from './components/steps/Welcome'
+import Step1Imovel from './components/steps/Step1Imovel'
+import Step2Financiamento from './components/steps/Step2Financiamento'
+import Step3Taxas from './components/steps/Step3Taxas'
+import Step4Resultado from './components/steps/Step4Resultado'
 import { runSimulation } from './lib/calculator'
+
+const TOTAL_STEPS = 4
+const STEP_LABELS = ['Imóvel', 'Financiamento', 'Taxas', 'Resultado']
 
 const pageVariants = {
   enter: (direction) => ({
     opacity: 0,
-    x: direction > 0 ? 32 : -32,
+    x: direction > 0 ? 28 : -28,
+    scale: 0.992,
   }),
   center: {
     opacity: 1,
     x: 0,
+    scale: 1,
   },
   exit: (direction) => ({
     opacity: 0,
-    x: direction < 0 ? 32 : -32,
+    x: direction < 0 ? 28 : -28,
+    scale: 0.992,
   }),
 }
 
 const pageTransition = {
-  duration: 0.34,
+  duration: 0.36,
   ease: NUMERA_EASE,
 }
 
-function Welcome({ onStart }) {
-  return (
-    <section className="relative flex-1 flex items-center justify-center px-6 py-16 overflow-hidden bg-canvas">
-      <div className="hero-grid-bg" aria-hidden="true" />
-
-      <div className="relative z-10 w-full max-w-xl mx-auto text-center flex flex-col items-center">
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: NUMERA_EASE }}
-          className="mb-6 flex justify-center"
-        >
-          <NumeraMark size={52} animated interactive className="text-fg" />
-        </motion.div>
-
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.08, ease: NUMERA_EASE }}
-          className="label-ui text-fg-3 mb-3"
-        >
-          Calculadora Imobiliária
-        </motion.p>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.52, delay: 0.14, ease: NUMERA_EASE }}
-          className="wordmark text-fg mb-4"
-          style={{ fontSize: 'clamp(3rem, 8vw, 4.75rem)' }}
-        >
-          Habita
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.52, delay: 0.2, ease: NUMERA_EASE }}
-          className="text-base md:text-lg font-light text-fg-2 leading-relaxed max-w-md mx-auto mb-10"
-        >
-          Descubra a melhor decisão financeira para o seu perfil avaliando a paridade real de
-          custos entre alugar e financiar.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.48, delay: 0.26, ease: NUMERA_EASE }}
-        >
-          <button
-            type="button"
-            onClick={onStart}
-            className="min-h-[48px] px-8 rounded-full bg-accent text-accent-on hover:bg-accent-hover inline-flex items-center justify-center gap-2.5 text-sm font-medium cursor-pointer transition-[background-color,transform] duration-200 ease-numera active:scale-[0.98]"
-          >
-            <span>Começar</span>
-            <ArrowRight size={16} aria-hidden="true" />
-          </button>
-        </motion.div>
-      </div>
-    </section>
-  )
+const INITIAL_DATA = {
+  method: 'SAC',
+  propertyValue: 400000,
+  rentValue: 2000,
+  condoValue: 0,
+  condoIncluded: false,
+  downPayment: 80000,
+  additionalCosts: 16000,
+  annualAppreciation: 6.04,
+  annualInflation: 5.11,
+  annualInterestRate: 10.5,
+  annualInvestmentRate: 12.35,
+  termMonths: 420,
 }
 
-function App() {
-  const [showWelcome, setShowWelcome] = useState(true)
+export default function App() {
+  const [step, setStep] = useState(0) // 0 = welcome, 1-4 = steps
   const [direction, setDirection] = useState(1)
+  const [data, setData] = useState(INITIAL_DATA)
   const [results, setResults] = useState(null)
-  const resultsAnchorRef = useRef(null)
 
-  const openSimulator = () => {
-    setDirection(1)
-    setShowWelcome(false)
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }, [step])
+
+  const goTo = (nextStep) => {
+    setDirection(nextStep > step ? 1 : -1)
+    setStep(nextStep)
   }
 
-  const backToWelcome = () => {
-    setDirection(-1)
-    setShowWelcome(true)
+  const updateField = (key, value) => {
+    setData((prev) => ({ ...prev, [key]: value }))
   }
 
-  const handleCalculate = (inputs) => {
-    const simulationData = runSimulation(inputs)
+  const updatePropertyValue = (numericValue) => {
+    setData((prev) => ({
+      ...prev,
+      propertyValue: numericValue,
+      rentValue: Math.round(numericValue * 0.005),
+      downPayment: Math.round(numericValue * 0.2),
+      additionalCosts: Math.round(numericValue * 0.04),
+    }))
+  }
+
+  const handleCalculate = () => {
+    const simulationData = runSimulation({
+      method: data.method,
+      propertyValue: Number(data.propertyValue),
+      rentValue: Number(data.rentValue),
+      condoValue: Number(data.condoValue),
+      condoIncluded: Boolean(data.condoIncluded),
+      additionalCosts: Number(data.additionalCosts),
+      annualAppreciation: Number(data.annualAppreciation) / 100,
+      annualInflation: Number(data.annualInflation) / 100,
+      downPayment: Number(data.downPayment),
+      termMonths: Number(data.termMonths),
+      annualInterestRate: Number(data.annualInterestRate) / 100,
+      annualInvestmentRate: Number(data.annualInvestmentRate) / 100,
+    })
+
     setResults({
-      inputs,
+      inputs: {
+        ...data,
+        termMonths: Number(data.termMonths),
+        downPayment: Number(data.downPayment),
+        additionalCosts: Number(data.additionalCosts),
+      },
       financing: simulationData.financing,
       renting: simulationData.renting,
     })
-    setTimeout(() => {
-      if (resultsAnchorRef.current) {
-        resultsAnchorRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      } else {
-        window.scrollBy({ top: 700, behavior: 'smooth' })
-      }
-    }, 100)
+    goTo(4)
   }
+
+  const handleReset = () => {
+    setData(INITIAL_DATA)
+    setResults(null)
+    goTo(1)
+  }
+
+  const stepLabel = step > 0 ? STEP_LABELS[step - 1] : ''
+
+  const steps = [
+    <Welcome key="welcome" onStart={() => goTo(1)} />,
+    <Step1Imovel
+      key="step1"
+      data={data}
+      onPropertyChange={updatePropertyValue}
+      onUpdate={updateField}
+      onNext={() => goTo(2)}
+      onBack={() => goTo(0)}
+    />,
+    <Step2Financiamento
+      key="step2"
+      data={data}
+      onUpdate={updateField}
+      onNext={() => goTo(3)}
+      onBack={() => goTo(1)}
+    />,
+    <Step3Taxas
+      key="step3"
+      data={data}
+      onUpdate={updateField}
+      onSubmit={handleCalculate}
+      onBack={() => goTo(2)}
+    />,
+    <Step4Resultado
+      key="step4"
+      results={results}
+      onBack={() => goTo(3)}
+      onReset={handleReset}
+    />,
+  ]
 
   return (
     <div className="min-h-screen bg-canvas text-fg flex flex-col overflow-x-hidden">
-      <NumeraHeader onLogoClick={showWelcome ? undefined : backToWelcome} />
+      <NumeraHeader
+        step={step}
+        totalSteps={TOTAL_STEPS}
+        stepLabel={stepLabel}
+        onLogoClick={() => goTo(0)}
+      />
 
-      <AnimatePresence mode="wait" custom={direction}>
-        {showWelcome ? (
+      <main className="flex-1 flex flex-col">
+        <AnimatePresence mode="wait" custom={direction}>
           <motion.div
-            key="welcome"
+            key={step}
             custom={direction}
             variants={pageVariants}
             initial="enter"
             animate="center"
             exit="exit"
             transition={pageTransition}
-            className="flex-1 flex flex-col"
+            className="flex-1 flex flex-col w-full"
           >
-            <Welcome onStart={openSimulator} />
+            {steps[step]}
           </motion.div>
-        ) : (
-          <motion.div
-            key="calculator"
-            custom={direction}
-            variants={pageVariants}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            transition={pageTransition}
-            className="flex-1 flex flex-col"
-          >
-            <div className="max-w-[1120px] mx-auto w-full px-4 sm:px-6 pt-10 md:pt-14 pb-24 flex-1">
-              <motion.header
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.44, ease: NUMERA_EASE }}
-                className="text-center mb-10 md:mb-12 max-w-2xl mx-auto"
-              >
-                <span className="label-ui text-fg-3 block mb-3">Calculadora Imobiliária</span>
-                <h1 className="text-3xl sm:text-5xl font-light mb-4 tracking-tight leading-tight text-fg">
-                  Alugar vs <span className="font-medium">Financiar</span>
-                </h1>
-                <p className="text-fg-2 text-base md:text-lg font-light leading-relaxed">
-                  Descubra a melhor decisão financeira para o seu perfil avaliando a paridade real
-                  de custos mês a mês.
-                </p>
-              </motion.header>
-
-              <main className="max-w-5xl mx-auto">
-                <motion.div
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.44, delay: 0.08, ease: NUMERA_EASE }}
-                >
-                  <CalculatorForm onCalculate={handleCalculate} />
-                </motion.div>
-
-                <div ref={resultsAnchorRef} className="scroll-mt-20">
-                  <AnimatePresence>
-                    {results && (
-                      <motion.div
-                        key="results-container"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.3, ease: NUMERA_EASE }}
-                      >
-                        <ResultsDashboard results={results} />
-                        <EvolutionTable results={results} />
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              </main>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        </AnimatePresence>
+      </main>
 
       <footer className="border-t border-fg/10 py-5 px-4 sm:px-6 bg-canvas">
         <div className="max-w-[1120px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-fg-3">
@@ -217,5 +190,3 @@ function App() {
     </div>
   )
 }
-
-export default App

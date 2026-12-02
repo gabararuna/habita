@@ -1,11 +1,13 @@
 import { Moon, Sun } from 'lucide-react'
 import { useTheme } from '../theme/useTheme'
 import { NumeraMark } from './BrandMarks'
+import StepIndicator from './StepIndicator'
 
-export default function NumeraHeader({ onLogoClick }) {
+export default function NumeraHeader({ step = 0, totalSteps = 4, stepLabel = '', onLogoClick }) {
   const { theme, toggleTheme } = useTheme()
   const isLight = theme === 'light'
-  const themeLabel = isLight ? 'Alternar para tema Ônix (escuro)' : 'Alternar para tema Algodão Cru (claro)'
+  const isWelcome = step === 0
+  const themeLabel = isLight ? 'Ativar tema Ônix (escuro)' : 'Ativar tema Algodão Cru (claro)'
 
   return (
     <header className="sticky top-0 z-50 glass-bar">
@@ -14,16 +16,16 @@ export default function NumeraHeader({ onLogoClick }) {
           <button
             type="button"
             onClick={onLogoClick}
-            disabled={!onLogoClick}
+            disabled={isWelcome || !onLogoClick}
             className={`group inline-flex items-center gap-2.5 min-h-[44px] rounded-full text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-fg/40 shrink-0 ${
-              onLogoClick ? 'cursor-pointer' : 'cursor-default'
+              isWelcome ? 'cursor-default' : 'cursor-pointer'
             }`}
-            aria-label="Habita — Início"
+            aria-label="Habita, início"
           >
             <NumeraMark
               size={22}
               className={`text-fg shrink-0 ${
-                onLogoClick ? 'transition-transform duration-200 ease-numera group-hover:scale-[1.04]' : ''
+                isWelcome ? '' : 'transition-transform duration-200 ease-numera group-hover:scale-[1.04]'
               }`}
             />
             <span className="wordmark text-[17px] text-fg">Habita</span>
@@ -41,6 +43,13 @@ export default function NumeraHeader({ onLogoClick }) {
           </a>
         </div>
 
+        {!isWelcome && (
+          <div className="hidden md:flex items-center gap-3">
+            <StepIndicator currentStep={step} totalSteps={totalSteps} />
+            <span className="label-ui text-fg-3">{stepLabel}</span>
+          </div>
+        )}
+
         <button
           type="button"
           onClick={toggleTheme}
@@ -52,6 +61,13 @@ export default function NumeraHeader({ onLogoClick }) {
           <span>{isLight ? 'Ônix' : 'Algodão'}</span>
         </button>
       </div>
+
+      {!isWelcome && (
+        <div className="md:hidden border-t border-fg/8 px-4 py-2 flex items-center justify-between gap-3">
+          <StepIndicator currentStep={step} totalSteps={totalSteps} />
+          <span className="label-ui text-fg-3">{stepLabel}</span>
+        </div>
+      )}
     </header>
   )
 }

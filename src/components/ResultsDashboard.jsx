@@ -87,14 +87,14 @@ export default function ResultsDashboard({ results }) {
               <span className="text-fg font-medium num">{inputs.termMonths} meses</span>{' '}
               (<span className="num">{(inputs.termMonths / 12).toFixed(0)} anos</span>), a diferença
               de patrimônio líquido será de{' '}
-              <span
-                className={`font-semibold num ${
-                  isRentBetter ? 'text-positive-fg' : 'text-info-fg'
-                }`}
-              >
-                {formatCurrency(diffValue)}
-              </span>{' '}
-              em favor da opção campeã.
+                <span
+                  className={`font-semibold num ${
+                    isRentBetter ? 'text-positive-fg' : 'text-info-fg'
+                  }`}
+                >
+                  {formatCurrency(diffValue)}
+                </span>{' '}
+                a favor desse cenário.
             </p>
           </div>
         </div>
@@ -197,7 +197,7 @@ export default function ResultsDashboard({ results }) {
               <div className="flex justify-between gap-4 py-1.5 border-b border-fg/8">
                 <span
                   className="text-fg-2 text-sm font-normal"
-                  title="Puro rendimento de Juros Compostos ao longo dos anos"
+                  title="Rendimento acumulado sobre os aportes"
                 >
                   Rendimentos Acumulados (+)
                 </span>
@@ -243,7 +243,7 @@ export default function ResultsDashboard({ results }) {
               <div className="flex justify-between gap-4 pt-1.5">
                 <span
                   className="text-fg-3 text-sm font-normal"
-                  title="Total afundado sem retorno (Sunk Cost - Ignorado na soma da conta)"
+                  title="Total pago sem retorno patrimonial"
                 >
                   Desembolso p/ Moradia (-)
                 </span>
@@ -309,7 +309,7 @@ export default function ResultsDashboard({ results }) {
               <div className="flex justify-between gap-4 py-1.5 border-b border-fg/8">
                 <span
                   className="text-fg-2 text-sm font-normal"
-                  title="Puro rendimento de Juros Compostos sobre os aportes tardios"
+                  title="Rendimento acumulado sobre os aportes"
                 >
                   Rendimentos Acumulados (+)
                 </span>
@@ -355,7 +355,7 @@ export default function ResultsDashboard({ results }) {
               <div className="flex justify-between gap-4 pt-1.5">
                 <span
                   className="text-fg-3 text-sm font-normal"
-                  title="Total afundado nas parcelas/juros (Sunk Cost)"
+                  title="Total gasto em juros e parcelas sem retorno patrimonial"
                 >
                   Desembolso p/ Moradia (-)
                 </span>

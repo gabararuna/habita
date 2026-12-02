@@ -32,7 +32,7 @@ export default function EvolutionTable({ results }) {
           <span className="label-ui text-fg-3 block mb-1.5">Detalhamento Mensal</span>
           <h2 className="text-2xl font-light text-fg tracking-tight">Evolução Analítica</h2>
           <p className="text-fg-2 text-sm mt-1 font-normal">
-            Evolução mês a mês cobrindo todos os fluxos do seu patrimônio.
+            Valores mês a mês do aluguel, das parcelas e do saldo investido.
           </p>
         </div>
 
