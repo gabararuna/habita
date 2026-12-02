@@ -19,9 +19,8 @@ export function NumeraMark({ size = 24, className = '', animated = false, intera
         className={className}
         aria-hidden="true"
         initial="initial"
-        whileInView="rest"
+        animate="rest"
         whileHover={interactive ? 'hover' : undefined}
-        viewport={{ once: true, amount: 0.4 }}
       >
         {/* Subtle coordinate lock-in crosshair at Origin (0,0) on mount */}
         <motion.g
