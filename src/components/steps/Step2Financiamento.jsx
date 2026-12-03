@@ -32,11 +32,11 @@ export default function Step2Financiamento({ data, onUpdate, onNext, onBack }) {
           className="mb-6 md:mb-8"
         >
           <p className="label-ui text-fg-3 mb-2.5">Passo 2 de 4</p>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-light text-fg mb-2.5 leading-tight tracking-[-0.02em]">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-light text-fg mb-2.5 leading-tight tracking-[-0.02em] max-w-[26ch] text-balance">
             Como será o <span className="font-semibold">financiamento</span>?
           </h2>
-          <p className="text-sm font-light text-fg-2 leading-relaxed">
-            Defina o sistema de amortização, entrada, custos de cartório e prazo em meses.
+          <p className="text-sm font-light text-fg-2 leading-relaxed max-w-[52ch] text-pretty">
+            Defina o sistema de amortização, a entrada, os custos de cartório e o prazo para calcularmos o custo total da dívida.
           </p>
         </motion.div>
 
@@ -228,7 +228,7 @@ export default function Step2Financiamento({ data, onUpdate, onNext, onBack }) {
             disabled={!isValid}
             className="flex-1 min-h-[48px] px-6 rounded-full bg-accent text-accent-on hover:bg-accent-hover disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 text-sm font-medium cursor-pointer transition-[background-color,transform,opacity] duration-200 ease-numera active:scale-[0.98]"
           >
-            Próximo
+            Ajustar taxas e rendimento
             <ArrowRight size={16} />
           </button>
         </motion.div>

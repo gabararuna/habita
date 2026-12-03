@@ -22,11 +22,11 @@ export default function Step3Taxas({ data, onUpdate, onSubmit, onBack }) {
           className="mb-6 md:mb-8"
         >
           <p className="label-ui text-fg-3 mb-2.5">Passo 3 de 4</p>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-light text-fg mb-2.5 leading-tight tracking-[-0.02em]">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-light text-fg mb-2.5 leading-tight tracking-[-0.02em] max-w-[26ch] text-balance">
             Quais as <span className="font-semibold">taxas</span> do cenário?
           </h2>
-          <p className="text-sm font-light text-fg-2 leading-relaxed">
-            Os valores iniciais usam médias históricas dos últimos 5 anos. Ajuste conforme a sua proposta.
+          <p className="text-sm font-light text-fg-2 leading-relaxed max-w-[52ch] text-pretty">
+            Os valores iniciais refletem médias dos últimos 5 anos. Ajuste os juros do banco e o rendimento da sua carteira.
           </p>
         </motion.div>
 
@@ -147,7 +147,7 @@ export default function Step3Taxas({ data, onUpdate, onSubmit, onBack }) {
             type="submit"
             className="flex-1 min-h-[48px] px-6 rounded-full bg-accent text-accent-on hover:bg-accent-hover inline-flex items-center justify-center gap-2 text-sm font-medium cursor-pointer transition-[background-color,transform] duration-200 ease-numera active:scale-[0.98]"
           >
-            Ver resultado
+            Comparar financiar vs alugar
             <ArrowRight size={16} />
           </button>
         </motion.div>

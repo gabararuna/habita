@@ -24,11 +24,11 @@ export default function Step1Imovel({ data, onPropertyChange, onUpdate, onNext, 
           className="mb-6 md:mb-8"
         >
           <p className="label-ui text-fg-3 mb-2.5">Passo 1 de 4</p>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-light text-fg mb-2.5 leading-tight tracking-[-0.02em]">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-light text-fg mb-2.5 leading-tight tracking-[-0.02em] max-w-[26ch] text-balance">
             Qual o valor do <span className="font-semibold">imóvel</span>?
           </h2>
-          <p className="text-sm font-light text-fg-2 leading-relaxed">
-            Informe o preço do imóvel à vista e o aluguel equivalente para comparar os dois caminhos.
+          <p className="text-sm font-light text-fg-2 leading-relaxed max-w-[52ch] text-pretty">
+            Informe o preço do imóvel à vista e o aluguel equivalente para compararmos os dois cenários.
           </p>
         </motion.div>
 
@@ -68,13 +68,9 @@ export default function Step1Imovel({ data, onPropertyChange, onUpdate, onNext, 
             />
 
             {Number(data.propertyValue) >= 50_000 && (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.75 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.24, ease: NUMERA_EASE }}
-                className="w-2 h-2 rounded-full bg-positive shrink-0"
-                aria-hidden="true"
-              />
+              <span className="text-xs font-medium text-positive-fg num shrink-0">
+                Válido
+              </span>
             )}
           </div>
         </motion.div>
@@ -204,7 +200,7 @@ export default function Step1Imovel({ data, onPropertyChange, onUpdate, onNext, 
             disabled={!isValid}
             className="flex-1 min-h-[48px] px-6 rounded-full bg-accent text-accent-on hover:bg-accent-hover disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 text-sm font-medium cursor-pointer transition-[background-color,transform,opacity] duration-200 ease-numera active:scale-[0.98]"
           >
-            Próximo
+            Configurar financiamento
             <ArrowRight size={16} />
           </button>
         </motion.div>

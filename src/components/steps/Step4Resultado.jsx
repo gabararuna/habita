@@ -15,7 +15,7 @@ export default function Step4Resultado({ results, onBack, onReset }) {
       >
         <div>
           <p className="label-ui text-fg-3 mb-2">Passo 4 de 4</p>
-          <h2 className="text-2xl sm:text-3xl font-light text-fg tracking-[-0.02em]">
+          <h2 className="text-2xl sm:text-3xl font-light text-fg tracking-[-0.02em] max-w-[26ch] text-balance">
             Alugar ou <span className="font-semibold">financiar</span>?
           </h2>
         </div>
@@ -35,7 +35,7 @@ export default function Step4Resultado({ results, onBack, onReset }) {
             className="min-h-[44px] px-4 rounded-full bg-accent text-accent-on hover:bg-accent-hover inline-flex items-center gap-2 text-xs font-medium cursor-pointer transition-[background-color,transform] duration-200 ease-numera active:scale-[0.98]"
           >
             <RotateCcw size={14} aria-hidden="true" />
-            Nova simulação
+            Simular outro imóvel
           </button>
         </div>
       </motion.div>
