@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://habita.gruponumera.com/sitemap.xml
